@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Chatbot</title>
+
+    <!--Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="Stylesheet">
+
+    <!--Highlight.js theme for code blocks-->
+    <link id="hljsTheme" rel="Stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+
+    <!--Custom Stylesheet-->
+    <link rel="Stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <!--Mobile Backdrop-->
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!--Sidebar-->
+        <aside id="sidebar" class="sidebar" aria-label="Chat history">
+            <div class="sidebar-header">
+                <button id="newChatBtn" class="new-chat-btn" type="button">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span>New Chat</span>
+                </button>
+
+                <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" title="Close sidebar"
+                    aria-label="Close sidebar">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="sidebar-section-label">Recent Chats</div>
+            <nav id="chatList" class="chat-list" aria-label="Saved conversations"></nav>
+
+            <div class="sidebar-footer ">
+                <button id="themeToggleBtn" class="sidebar-action-btn" type="button">
+                    <svg id="themeIconSun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"/>
+                            <path
+                                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                            </path>
+                    </svg>
+
+                    <svg id="themeIconMoon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <span id="themeToggleLabel">Light Mode</span>
+                </button>
+                <button id="settingsBtn" class="sidebar-action-btn" type="button">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!--Main Chat Area-->
+        <main class="main-area">
+
+            <!--Top Bar-->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="toggleSidebarBtn" class="icon-btn" type="button" title="Toggle sidebar"
+                        aria-label="Toggle sidebar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M9 3v18" />
+                        </svg>
+                    </button>
+                    <div class="brand">
+                        <span class="brand-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                            </svg>
+                        </span>
+                        <div class="brand-text">
+                            <h1>Personal Chatbot</h1>
+                            <span class="brand-subtitle">Powered by Gemini</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <label class="model-select-wrap" for="modelSelect" title="Select Gemini Model">
+                        <span class="model-dot"></span>
+                        <select id="modelSelect" aria-label="Gemini model">
+                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                            <option value="gemini-flash-latest">gemini-flash-latest</option>
+                        </select>
+                    </label>
+                    <button id="exportChatBtn" class="icon-btn" type="button" title="Export chat as Markdown"
+                        aria-label="Export chat">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                    </button>
+                    <button id="clearChatBtn" class="icon-btn" type="button" title="Clear current chat"
+                        aria-label="Clear chat">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                            <path d="M10 11v6M14 11v6" />
+                            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!--Messages Scroll Container-->
+            <section id="chatContainer" class="chat-container" aria-live="polite">
+
+                <!--Welcome-->
+                <section id="chatContainer" class="chat-container" aria-live="polite">
+
+                    <!-- Empty / Welcome Screen -->
+                    <div id="welcomeScreen" class="welcome-screen">
+                        <div class="welcome-orb" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                            </svg>
+                        </div>
+                        <h2>Hello! How can I help you today?</h2>
+                        <p>Ask anything, paste code for debugging, or attach an image to analyze with Gemini.</p>
+
+                        <div class="starter-grid">
+                            <button class="starter-card" type="button"
+                                data-prompt="What is Python? Explain it simply with a short code example.">
+                                <span class="starter-title">What is Python?</span>
+                                <span class="starter-desc">Simple explanation with a quick starter code snippet</span>
+                            </button>
+                            <button class="starter-card" type="button"
+                                data-prompt="Explain how AI works in a few words, then give a real-world analogy.">
+                                <span class="starter-title">How AI works</span>
+                                <span class="starter-desc">Clear, bite-sized breakdown with an analogy</span>
+                            </button>
+                            <button class="starter-card" type="button"
+                                data-prompt="Help me debug and optimize a JavaScript fetch() call with async/await and error handling.">
+                                <span class="starter-title">JavaScript &amp; APIs</span>
+                                <span class="starter-desc">Clean async/await fetch patterns and best practices</span>
+                            </button>
+                            <button class="starter-card" type="button"
+                                data-prompt="Give me 5 creative study tips to master web development faster.">
+                                <span class="starter-title">Study &amp; Productivity</span>
+                                <span class="starter-desc">Actionable tips to level up your coding skills</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--Messages Feed-->
+                    <div id="result" class="Message-feed"></div>
+                </section>
+
+                <!--Composer-->
+                <footer class="composer-wrapper">
+                <form id="chatForm" class="composer-box" autocomplete="off">
+
+                <!--aTTACHMENT PriVIEW-->
+                <div id="attachmentPreview" class="attachment-preview" hidden>
+                    <div class="attachment-chip">
+                        <img id="attachmentThumb" src="" alt="Attached image preview">
+                        <span id="attachmentName">image.png</span>
+                        <button id="removeAttachmentBtn" type="button" title="Remove attachment"
+                            aria-label="Remove attachment">&times;</button>
+                    </div>
+                </div>
+
+                <div class="composer-row">
+                    <input id="imageInput" type="file" accept="image/*" hidden>
+                    <button id="attachBtn" class="composer-icon-btn" type="button" title="Attach image (or paste/drop)"
+                        aria-label="Attach image">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                    </button>
+
+                    <textarea id="promptInput" rows="1"
+                        placeholder="Message Personal Chatbot... (Shift+Enter for new line)"
+                        aria-label="Message input"></textarea>
+
+                    <button id="stopBtn" class="send-btn stop-btn" type="button" title="Stop generating"
+                        aria-label="Stop generating" hidden>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <rect x="6" y="6" width="12" height="12" rx="2" />
+                        </svg>
+                    </button>
+
+                    <button id="sendBtn" class="send-btn" type="submit" title="Send message" aria-label="Send message"
+                        disabled>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                    </button>
+                </div>
+                </form>
+                <p class="composer-hint">Gemini can make mistakes. Verify important information.</p>
+                </footer>
+        </main>
+    </div>
+
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay" hidden aria-modal="true" role="dialog"
+        aria-labelledby="settingsModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="settingsModalTitle">Chatbot Settings</h2>
+                <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close settings">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="settingsForm" class="modal-body">
+                <div class="form-group">
+                    <label for="apiKeyInput">Gemini API Key (<code>X-goog-api-key</code>)</label>
+                    <div class="input-with-toggle">
+                        <input id="apiKeyInput" type="password" placeholder="Enter your Gemini API key" required>
+                        <button id="toggleApiKeyVisBtn" type="button" class="text-btn">Show</button>
+                    </div>
+                    <small>Stored locally in your browser's localStorage.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="systemInstructionInput">System Instruction (Persona)</label>
+                    <textarea id="systemInstructionInput" rows="3"
+                        placeholder="e.g. You are a helpful, concise assistant..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="temperatureInput">Creativity (Temperature): <span
+                            id="temperatureValue">0.7</span></label>
+                    <input id="temperatureInput" type="range" min="0" max="1.5" step="0.1" value="0.7">
+                </div>
+
+                <div class="modal-actions">
+                    <button id="resetSettingsBtn" type="button" class="btn-secondary">Reset Defaults</button>
+                    <button type="submit" class="btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
